@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Fixed endless checks on Android 11–12L (API 30–32) in apps with androidx.core 1.13–1.17: reading the icon appearance there laid the window out again, and with Debounce that redraw started the next check, about five times a second even on a static screen.
 

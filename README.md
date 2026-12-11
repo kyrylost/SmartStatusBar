@@ -31,7 +31,7 @@ The library is on Maven Central. Add it to your module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("io.github.kyrylost:smartstatusbar:0.1.0")
+    implementation("io.github.kyrylost:smartstatusbar:0.1.1")
 }
 ```
 
@@ -41,7 +41,7 @@ In a Compose Multiplatform project, add it to the common source set instead (see
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kyrylost:smartstatusbar:0.1.0")
+            implementation("io.github.kyrylost:smartstatusbar:0.1.1")
         }
     }
 }
