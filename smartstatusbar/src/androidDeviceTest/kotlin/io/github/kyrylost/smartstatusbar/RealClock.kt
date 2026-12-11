@@ -1,6 +1,7 @@
 package io.github.kyrylost.smartstatusbar
 
 import android.os.SystemClock
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -48,4 +49,25 @@ internal fun ActivityScenario<ComponentActivity>.observeDarkIcons(durationMillis
         SystemClock.sleep(20)
     }
     return seen
+}
+
+/** Counts the window's traversals (layout and draw passes) during [durationMillis]. */
+internal fun ActivityScenario<ComponentActivity>.countTraversals(durationMillis: Long): Int {
+    var traversals = 0
+    val listener = ViewTreeObserver.OnPreDrawListener {
+        traversals++
+        true
+    }
+    onActivity { it.window.decorView.viewTreeObserver.addOnPreDrawListener(listener) }
+    SystemClock.sleep(durationMillis)
+    onActivity { it.window.decorView.viewTreeObserver.removeOnPreDrawListener(listener) }
+    return traversals
+}
+
+/** Waits until the window has gone [quietMillis] without a traversal, for at most [timeoutMillis]. */
+internal fun ActivityScenario<ComponentActivity>.awaitQuiet(quietMillis: Long = 500, timeoutMillis: Long = 5_000) {
+    val deadline = SystemClock.uptimeMillis() + timeoutMillis
+    do {
+        val quiet = countTraversals(quietMillis) == 0
+    } while (!quiet && SystemClock.uptimeMillis() < deadline)
 }

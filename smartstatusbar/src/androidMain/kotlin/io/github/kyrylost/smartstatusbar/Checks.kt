@@ -71,7 +71,7 @@ internal suspend fun runChecks(host: CheckHost, state: WindowState, config: Smar
                 ?: return false
             // Hysteresis applies to what the window shows, so a restart (the host coming back to the
             // foreground) does not flip icons on content close to the threshold.
-            val shown = insetsController.isAppearanceLightStatusBars
+            val shown = window.isLightStatusBars(insetsController)
             val next = decide(ratio, shown, config.hysteresis)
             if (state.isDebugObserved) {
                 state.publish(
