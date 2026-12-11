@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -56,6 +57,20 @@ class RealClockEffectTest {
 
             scenario.moveToState(Lifecycle.State.RESUMED)
             assertTrue("checks resume with the host", scenario.awaitDarkIcons(false))
+        }
+    }
+
+    @Test
+    @OldCore
+    fun staticScreen_isNotRedrawnByTheChecks() {
+        launchWithContent(initialDarkIcons = true) {
+            Box(Modifier.fillMaxSize().background(Color.White))
+            SmartStatusBarEffect()
+        }.use { scenario ->
+            scenario.awaitQuiet() // startup and the first check
+            // Under Debounce a check that redraws the window triggers the next one, endlessly. Reading the
+            // icon appearance did that on API 30–32 with androidx.core 1.13–1.17.
+            assertEquals("traversals of a static screen", 0, scenario.countTraversals(durationMillis = 2_000))
         }
     }
 }

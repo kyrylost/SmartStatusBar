@@ -204,6 +204,24 @@ class SmartStatusBarEffectTest {
     }
 
     @Test
+    @OldCore
+    fun iconsSetByTheApp_areReplacedByTheNextCheck() {
+        prepare(initialDarkIcons = false)
+
+        rule.setContent {
+            Box(Modifier.fillMaxSize().background(Color.White))
+            SmartStatusBarEffect(config = fastDebounce)
+        }
+        awaitDarkIcons(true)
+
+        // Like the app setting the icons itself, or enableEdgeToEdge() called again.
+        rule.activityRule.scenario.onActivity { a ->
+            WindowCompat.getInsetsController(a.window, a.window.decorView).isAppearanceLightStatusBars = false
+        }
+        awaitDarkIcons(true)
+    }
+
+    @Test
     fun override_takesOver_andAppWideEffectChecksWhenItResumes() {
         prepare(initialDarkIcons = false)
         var showOverride by mutableStateOf(false)

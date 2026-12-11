@@ -17,6 +17,10 @@ libComposeMultiplatform = "1.7.0"
 libCompose = "1.7.1"
 libLifecycle = "2.8.3"
 libCoreKtx = "1.12.0"
+# The last androidx.core whose isAppearanceLightStatusBars lays the window out again on API 30–32, and
+# the last activity that works with it: CI runs device tests against them (see StatusBarAppearance.kt).
+oldCore = "1.17.0"
+oldActivity = "1.12.2"
 
 [libraries]
 # AndroidX

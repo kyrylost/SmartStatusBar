@@ -36,7 +36,7 @@ internal actual fun PlatformStatusBarEffect(config: SmartStatusBarConfig, isOver
     val effect = remember { WindowState.Effect(isOverride) }
 
     DisposableEffect(state, insetsController) {
-        state.attach(effect, insetsController.isAppearanceLightStatusBars)
+        state.attach(effect, window.isLightStatusBars(insetsController))
         onDispose {
             state.detach(effect)?.let { insetsController.isAppearanceLightStatusBars = it }
         }

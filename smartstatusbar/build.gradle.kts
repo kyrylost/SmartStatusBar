@@ -86,6 +86,22 @@ kotlin {
     }
 }
 
+// With -PoldCore the device tests run against androidx.core 1.17 and the activity that still works with
+// it: CI checks there that reading the icon appearance does not redraw the window (see StatusBarAppearance.kt).
+if (providers.gradleProperty("oldCore").isPresent) {
+    val core = libs.versions.oldCore.get()
+    val activity = libs.versions.oldActivity.get()
+    configurations.matching { it.name.startsWith("androidDeviceTest") }.configureEach {
+        resolutionStrategy.force(
+            "androidx.core:core:$core",
+            "androidx.core:core-ktx:$core",
+            "androidx.activity:activity:$activity",
+            "androidx.activity:activity-ktx:$activity",
+            "androidx.activity:activity-compose:$activity",
+        )
+    }
+}
+
 // Group and version come from GROUP and VERSION_NAME in gradle.properties.
 mavenPublishing {
     publishToMavenCentral()

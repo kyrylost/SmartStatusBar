@@ -34,7 +34,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [24, 26, 35]
+        # 30 stands for 30–32, which lay the window out again on appearance calls that change nothing
+        # (see StatusBarAppearance.kt).
+        api-level: [24, 26, 30, 35]
     steps:
       - name: Free disk space
         run: |
@@ -62,4 +64,8 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: ./gradlew :smartstatusbar:connectedAndroidDeviceTest --stacktrace
+          # On API 30 the @OldCore tests also run against androidx.core 1.17, whose isAppearanceLightStatusBars
+          # makes that call.
+          script: |
+            ./gradlew :smartstatusbar:connectedAndroidDeviceTest --stacktrace
+            if [ "${{ matrix.api-level }}" = 30 ]; then ./gradlew :smartstatusbar:connectedAndroidDeviceTest -PoldCore -Pandroid.testInstrumentationRunnerArguments.annotation=io.github.kyrylost.smartstatusbar.OldCore --stacktrace; fi

@@ -98,7 +98,7 @@ public object SmartStatusBar {
         val view = window.decorView
         val insetsController = WindowCompat.getInsetsController(window, view)
         val effect = WindowState.Effect(isOverride)
-        state.attach(effect, insetsController.isAppearanceLightStatusBars)
+        state.attach(effect, window.isLightStatusBars(insetsController))
 
         val host = CheckHost(
             window = window,
